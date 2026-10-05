@@ -16,7 +16,7 @@ const QuiSOmmesNous = ({ texts }) => {
             {texts?.descriptionOne}
             <br />
             <br />{" "}
-            <span className="hidden lg:block">{texts?.descriptionTwo} </span>
+            <span>{texts?.descriptionTwo}</span>
           </p>
         </div>
       </section>

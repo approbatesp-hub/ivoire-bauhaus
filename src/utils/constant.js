@@ -1,45 +1,12 @@
-// PHOTOS CAMION
-import photoCam1 from "../assets/camion/camion.jpeg";
-import photoCam2 from "../assets/camion/camion1.jpeg";
-import photoCam3 from "../assets/camion/camion2.jpg";
-import photoCam4 from "../assets/camion/camion3.jpg";
-import photoCam5 from "../assets/camion/camion4.jpg";
-
-// PHOTOS SUPPORTS
-
-import photoSupp4 from "../assets/panneaux/support4.png";
-import photoSupp6 from "../assets/panneaux/support6.png";
-import photoSupp7 from "../assets/panneaux/support7.png";
-import photoSupp8 from "../assets/panneaux/support8.png";
-import photoSupp9 from "../assets/panneaux/support9.png";
-import photoSupp10 from "../assets/panneaux/support10.png";
-
 import {
   Building2,
   FileText,
   Home,
   LayoutGrid,
   Phone,
-  Truck,
+  HardHat,
 } from "lucide-react";
 import toast from "react-hot-toast";
-
-export const galleryImages2 = [
-  { url: photoCam1, alt: "Photo 1" },
-  { url: photoCam2, alt: "Photo 2" },
-  { url: photoCam3, alt: "Photo 3" },
-  { url: photoCam4, alt: "Photo 4" },
-  { url: photoCam5, alt: "Photo 5" },
-];
-
-export const galleryImages3 = [
-  { url: photoSupp4, alt: "Photo 4" },
-  { url: photoSupp6, alt: "Photo 6" },
-  { url: photoSupp7, alt: "Photo 7" },
-  { url: photoSupp8, alt: "Photo 8" },
-  { url: photoSupp9, alt: "Photo 9" },
-  { url: photoSupp10, alt: "Photo 10" },
-];
 
 export const sections = [
   {
@@ -54,10 +21,12 @@ export const sections = [
     ],
   },
   {
+    // "communication" is kept as the internal storage key (Supabase column)
+    // for the Construction & Aménagement activity.
     id: "communication",
-    title: "Communication",
-    icon: Truck,
-    color: "purple",
+    title: "Construction & Aménagement",
+    icon: HardHat,
+    color: "teal",
     fields: [
       { id: "mainTitle", label: "Titre Principal", type: "text" },
       { id: "description", label: "Description", type: "textarea" },
@@ -97,11 +66,11 @@ export const validationInput = (state, id) => {
     if (
       !state[id].mainTitle ||
       !state[id].description ||
-      !state[id].keyPoints[0] ||
-      !state[id].keyPoints[1] ||
-      !state[id].keyPoints[2]
+      !state[id].keyPoints?.[0]?.trim() ||
+      !state[id].keyPoints?.[1]?.trim() ||
+      !state[id].keyPoints?.[2]?.trim()
     ) {
-      return toast.error(`Champs manquants section COMMUNICATION `);
+      return toast.error(`Champs manquants section CONSTRUCTION & AMÉNAGEMENT`);
     }
   }
   if (id === "about") {
@@ -119,14 +88,22 @@ export const validationInput = (state, id) => {
 export const sectionsImages = [
   {
     id: "landing",
-    title: "Page d'Accueil",
+    title: "Page d'Accueil — Immobilier",
     icon: Home,
     color: "blue",
     items: [
-      { title: "Photo couverture 1" },
-      { title: "Photo couverture 2" },
-      { title: "Photo BTP" },
-      { title: "Photo Communication" },
+      { title: "Photo couverture immobilier", slot: 0 },
+      { title: "Photo BTP", slot: 2 },
+    ],
+  },
+  {
+    id: "construction",
+    title: "Construction & Aménagement",
+    icon: HardHat,
+    color: "teal",
+    items: [
+      { title: "Couverture accueil et page construction", slot: 0 },
+      { title: "Présentation construction sur l’accueil", slot: 1 },
     ],
   },
   {
@@ -153,18 +130,6 @@ export const sectionsImages = [
       { title: "Vue 3" },
       { title: "Vue 4" },
       { title: "Vue 5" },
-    ],
-  },
-  {
-    id: "univ",
-    title: "Communication & Pub",
-    icon: Truck,
-    color: "purple",
-    items: [
-      { title: "Image 1" },
-      { title: "Image 2" },
-      { title: "Image 3" },
-      { title: "Image 4" },
     ],
   },
 ];

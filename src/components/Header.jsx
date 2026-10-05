@@ -10,7 +10,7 @@ const Header = () => {
   const navLinks = [
     { name: "Accueil", path: "/" },
     { name: "Service Immobilier", path: "/promotionimmobiliere" },
-    { name: "Communication & Pub", path: "/communicationpub" },
+    { name: "Construction & Aménagement", path: "/construction-amenagement" },
     { name: "Contact", path: "/contact" },
   ];
 

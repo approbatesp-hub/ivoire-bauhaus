@@ -6,11 +6,11 @@ const SITE_NAME = "Ivoire Bauhaus";
 
 const defaults = {
   title:
-    "Ivoire Bauhaus | Promotion Immobilière & Communication en Côte d'Ivoire",
+    "Ivoire Bauhaus | Immobilier & Construction en Côte d'Ivoire",
   description:
-    "Ivoire Bauhaus accompagne particuliers et entreprises en Côte d’Ivoire à travers la promotion immobilière et des solutions de communication publicitaire innovantes, dont l’affichage LED.",
+    "Ivoire Bauhaus accompagne particuliers et entreprises en Côte d’Ivoire dans la promotion immobilière, la construction pour tiers, le suivi de chantier et l’aménagement intérieur.",
   keywords:
-    "Ivoire Bauhaus, promotion immobilière Côte d'Ivoire, immobilier Abidjan, Ivoire Gardens, régie publicitaire Abidjan, affichage LED, camion publicitaire",
+    "Ivoire Bauhaus, immobilier Abidjan, Ivoire Gardens, construction Côte d’Ivoire, construction pour tiers, suivi de chantier, aménagement intérieur, mobilier sur mesure",
   image: DEFAULT_IMAGE,
   url: BASE_URL,
 };

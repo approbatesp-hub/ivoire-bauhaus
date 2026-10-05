@@ -23,7 +23,7 @@ const Contact = () => {
   useSEO({
     title: "Contactez-nous | Ivoire Bauhaus - Abidjan, Côte d'Ivoire",
     description:
-      "Contactez Ivoire Bauhaus à Cocody Riviera Palmeraie, Abidjan. WhatsApp, email ou visite sur place. Notre équipe vous accompagne pour vos projets immobiliers et publicitaires.",
+      "Contactez Ivoire Bauhaus à Cocody Riviera Palmeraie, Abidjan. WhatsApp, email ou visite sur place. Notre équipe vous accompagne pour vos projets immobiliers, de construction et d'aménagement intérieur.",
     keywords:
       "contact Ivoire Bauhaus, adresse Ivoire Bauhaus Abidjan, WhatsApp Ivoire Bauhaus, téléphone promoteur immobilier Abidjan, Cocody Riviera Palmeraie",
     path: "/contact",

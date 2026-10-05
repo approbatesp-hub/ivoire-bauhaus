@@ -1,9 +1,9 @@
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import Layout from "./components/Layout";
 import ErrorPage from "./routes/ErrorPage";
 import Home from "./routes/Home.jsx";
 import Contact from "./routes/Contact";
-import CommunicationPub from "./routes/CommunicationPub";
+import ConstructionAmenagement from "./routes/ConstructionAmenagement";
 import PromotionImmobiliere from "./routes/PromotionImmobiliere";
 import ProtectedPage from "./routes/Admin/ProtectedPage";
 import AdminLayout from "./components/AdminLayout";
@@ -29,7 +29,15 @@ const router = createBrowserRouter([
       },
       { path: "/contact", element: <Contact /> },
       { path: "promotionimmobiliere", element: <PromotionImmobiliere /> },
-      { path: "/communicationpub", element: <CommunicationPub /> },
+      {
+        path: "/construction-amenagement",
+        element: <ConstructionAmenagement />,
+      },
+      // Legacy bookmark compatibility: never serve the former advertising page.
+      {
+        path: "/communicationpub",
+        element: <Navigate to="/construction-amenagement" replace />,
+      },
       { path: "*", element: <ErrorPage /> },
     ],
   },

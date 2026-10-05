@@ -1,6 +1,7 @@
 import Resizer from "react-image-file-resizer";
 import supabase from "../config/supabse-client";
 import toast from "react-hot-toast";
+import { normalizeActivityRecord } from "./construction";
 export const resizeFile = (file) =>
   new Promise((resolve, reject) => {
     const outputFormat = file.type === "image/png" ? "PNG" : "JPEG";
@@ -54,16 +55,35 @@ export const getImagesByFolder = async (folder) => {
     offset += 100;
   }
 
-  return all
+  const latestBySlot = all
     .filter((f) => f.name !== ".emptyFolderPlaceholder")
     .map((img) => ({
-      index: Number(img.name), // slot index
+      index: Number(img.name.split("_")[0]), // slot index, file name: "<slot>_<timestamp>"
+      timestamp: Number(img.name.split("_")[1]) || 0,
       folder,
       publicUrl: supabase.storage
         .from("bauhausSocket")
         .getPublicUrl(`${folder}/${img.name}`).data.publicUrl,
     }))
-    .sort((a, b) => a.index - b.index);
+    // Several files may share a slot: keep only the latest upload per slot.
+    // Files without a numeric slot prefix are kept untouched (legacy uploads).
+    .reduce((acc, img) => {
+      if (!Number.isInteger(img.index)) {
+        acc.unnumbered.push(img);
+        return acc;
+      }
+      const current = acc.bySlot.get(img.index);
+      if (!current || img.timestamp >= current.timestamp)
+        acc.bySlot.set(img.index, img);
+      return acc;
+    }, { bySlot: new Map(), unnumbered: [] });
+
+  return [
+    ...Array.from(latestBySlot.bySlot.values()).sort(
+      (a, b) => a.index - b.index,
+    ),
+    ...latestBySlot.unnumbered,
+  ];
 };
 
 export const getAllImages = async () => {
@@ -71,7 +91,7 @@ export const getAllImages = async () => {
     "page_accueil",
     "promotion_immobiliere",
     "ivoire_horizons_angre",
-    "communication",
+    "construction",
   ];
   let all = [];
 
@@ -91,7 +111,8 @@ export const getAllTexts = async () => {
       .eq("id", 1);
     if (error) throw error;
 
-    return data;
+    // Legacy advertising content must never reach the public site or admin.
+    return (data ?? []).map(normalizeActivityRecord);
   } catch (error) {
     toast.error(error.message);
     return [];

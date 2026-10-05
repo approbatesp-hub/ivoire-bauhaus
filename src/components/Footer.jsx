@@ -23,8 +23,8 @@ const Footer = () => {
               IVOIRE <span className="text-secondary">BAUHAUS</span>
             </Link>
             <p className="text-slate-400 font-light mt-2 lg:mt-0 mb-6 leading-relaxed">
-              Votre partenaire de confiance pour l'investissement immobilier et
-              la communication stratégique en Côte d'Ivoire.
+              Votre partenaire de confiance pour l'investissement immobilier, la
+              construction et l'aménagement en Côte d'Ivoire.
             </p>
             <div className="flex justify-center lg:justify-start gap-4">
               <Link
@@ -122,11 +122,10 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    to={"/communicationpub"}
-                    // onClick={() => scrollToSection("coms")}
+                    to={"/construction-amenagement"}
                     className="hover:text-teal-400 hover:translate-x-1 transition-all inline-block"
                   >
-                    Communication & Publicité
+                    Construction & Aménagement
                   </Link>
                 </li>
 

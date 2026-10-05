@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/communicationpub",
+      "destination": "/construction-amenagement",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

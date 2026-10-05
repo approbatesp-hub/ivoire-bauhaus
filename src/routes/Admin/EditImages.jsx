@@ -2,7 +2,7 @@ import {
   Image as ImageIcon,
   Home,
   Building2,
-  Truck,
+  HardHat,
   Camera,
   Eye,
   RefreshCw,
@@ -17,16 +17,17 @@ import { useEffect, useState } from "react";
 import { getAllImages, getStoragePath, resizeFile } from "../../utils/hooks";
 import supabase from "../../config/supabse-client";
 import toast from "react-hot-toast";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import SimpleLoader from "../../components/SimpleLoader";
 import { sectionsImages } from "../../utils/constant";
 const EditImages = () => {
   const [openSections, setOpenSections] = useState({
     landing: true,
+    construction: true,
     promotion: true,
     angre: true,
-    univ: true,
   });
+  const queryClient = useQueryClient();
 
   //   FETCH IMAGES START
 
@@ -56,7 +57,7 @@ const EditImages = () => {
       page_accueil: "landing",
       promotion_immobiliere: "promotion",
       ivoire_horizons_angre: "angre",
-      communication: "univ",
+      construction: "construction",
     };
 
     const formatted = {};
@@ -65,11 +66,8 @@ const EditImages = () => {
       const sectionId = FOLDER_TO_SECTION[img.folder];
       if (!sectionId) return;
 
-      // Extract index from filename: "3_1705401982123.webp" → 3
-      const fileName = img.publicUrl.split("/").pop();
-      const index = fileName.split("_")[0];
-
-      formatted[`${sectionId}-${index}`] = img.publicUrl;
+      // Slot index is parsed from the filename ("3_1705401982123" → 3) by getImagesByFolder.
+      formatted[`${sectionId}-${img.index}`] = img.publicUrl;
     });
 
     setImagesUrl(formatted);
@@ -99,7 +97,7 @@ const EditImages = () => {
       landing: "page_accueil",
       promotion: "promotion_immobiliere",
       angre: "ivoire_horizons_angre",
-      univ: "communication",
+      construction: "construction",
     };
 
     try {
@@ -107,11 +105,14 @@ const EditImages = () => {
 
       const path = `${folderMap[sectionId]}/${index}_${Date.now()}`; // 👑 PERFECT
 
-      await supabase.storage.from("bauhausSocket").upload(path, resized, {
-        upsert: true,
-        contentType: resized.type,
-        // 👈 critical
-      });
+      const { error: uploadError } = await supabase.storage
+        .from("bauhausSocket")
+        .upload(path, resized, {
+          upsert: true,
+          contentType: resized.type,
+          // 👈 critical
+        });
+      if (uploadError) throw uploadError;
 
       const { data } = supabase.storage
         .from("bauhausSocket")
@@ -121,6 +122,8 @@ const EditImages = () => {
         ...prev,
         [key]: data.publicUrl, // Force cache bust
       }));
+      queryClient.invalidateQueries({ queryKey: ["allImages"] });
+      queryClient.invalidateQueries({ queryKey: ["landingData"] });
       toast.success("Image mise à jour !");
     } catch (err) {
       console.error(err);
@@ -153,6 +156,8 @@ const EditImages = () => {
         [`${sectionId}-${index}`]: null, // Better to clear with null for empty state
       }));
 
+      queryClient.invalidateQueries({ queryKey: ["allImages"] });
+      queryClient.invalidateQueries({ queryKey: ["landingData"] });
       toast.success("Image supprimée avec succès.", { id: toastId });
     } catch (err) {
       console.error("Error deleting image:", err);
@@ -171,18 +176,17 @@ const EditImages = () => {
       )
     );
   };
-  console.log(imagesUrl);
   const UploadCard = ({ item, sectionId, index }) => {
     const key = `${sectionId}-${index}`;
     const isUploading = uploading === key;
     const imageUrl = imagesUrl[key];
-    console.log(imageUrl);
     const colorClasses = {
       blue: "bg-blue-50 text-blue-600 border-blue-400 text-blue-400",
       emerald:
         "bg-emerald-50 text-emerald-600 border-emerald-400 text-emerald-400",
       purple: "bg-purple-50 text-purple-600 border-purple-400 text-purple-400",
       amber: "bg-amber-50 text-amber-600 border-amber-400 text-amber-400",
+      teal: "bg-teal-50 text-teal-600 border-teal-400 text-teal-400",
     };
 
     const color =
@@ -310,6 +314,12 @@ const EditImages = () => {
         "bg-linear-to-r from-amber-50 to-amber-25 hover:from-amber-100 hover:to-amber-50",
       icon: "text-amber-600",
     },
+    teal: {
+      iconBg: "bg-gradient-to-br from-teal-500 to-teal-600",
+      header:
+        "bg-linear-to-r from-teal-50 to-teal-25 hover:from-teal-100 hover:to-teal-50",
+      icon: "text-teal-600",
+    },
   };
 
   const SectionAccordion = ({ section }) => {
@@ -361,7 +371,7 @@ const EditImages = () => {
                   key={index}
                   item={item}
                   sectionId={section.id}
-                  index={index}
+                  index={item.slot ?? index}
                 />
               ))}
             </div>

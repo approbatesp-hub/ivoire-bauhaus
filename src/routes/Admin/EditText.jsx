@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Building2,
-  Truck,
+  HardHat,
   FileText,
   ChevronDown,
   ChevronUp,
@@ -23,7 +23,6 @@ const EditText = () => {
 
   const {
     data: allTexts = [],
-    error,
     isLoading,
     refetch: refreshTexts,
   } = useQuery({
@@ -31,8 +30,6 @@ const EditText = () => {
     queryFn: getAllTexts,
     staleTime: 5 * 60 * 1000,
   });
-
-  console.log(allTexts);
 
   const [formData, setFormData] = useState({
     promotion: {
@@ -76,7 +73,8 @@ const EditText = () => {
 
   const handleTextChange = (section, field, value, index = null) => {
     setFormData((prev) => {
-      const newData = { ...prev };
+      // Copy the section so cached query data is never mutated in place.
+      const newData = { ...prev, [section]: { ...prev[section] } };
 
       if (index !== null && Array.isArray(newData[section][field])) {
         // For arrays (key points)
@@ -112,7 +110,6 @@ const EditText = () => {
       </div>
     );
   const handleChange = async (id) => {
-    console.log(id);
     if (validationInput(formData, id) === true) {
       const loading = toast.loading("Enregistrement de vos modifications...");
 
@@ -271,22 +268,22 @@ const EditText = () => {
           )}
         </div>
 
-        {/* Communication Section */}
+        {/* Construction & Aménagement Section (stored under the internal "communication" key) */}
         <div className="bg-white rounded-xl shadow-md overflow-hidden border border-slate-200">
           <button
             onClick={() => toggleSection("communication")}
-            className="w-full flex items-center justify-between p-6 bg-purple-50 hover:bg-purple-100 transition-colors"
+            className="w-full flex items-center justify-between p-6 bg-teal-50 hover:bg-teal-100 transition-colors"
           >
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-purple-500 flex items-center justify-center">
-                <Truck className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 rounded-lg bg-teal-500 flex items-center justify-center">
+                <HardHat className="w-5 h-5 text-white" />
               </div>
               <h2 className="text-xl font-bold text-slate-800">
-                Communication
+                Construction & Aménagement
               </h2>
             </div>
             {openSections?.communication ? (
-              <ChevronUp className="w-6 h-6 text-purple-600" />
+              <ChevronUp className="w-6 h-6 text-teal-600" />
             ) : (
               <ChevronDown className="w-6 h-6 text-slate-400" />
             )}
@@ -309,7 +306,7 @@ const EditText = () => {
                       e.target.value,
                     )
                   }
-                  className="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                   placeholder="Entrez le titre principal"
                 />
               </div>
@@ -329,7 +326,7 @@ const EditText = () => {
                     )
                   }
                   rows="4"
-                  className="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                  className="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                   placeholder="Entrez la description"
                 />
               </div>
@@ -342,7 +339,7 @@ const EditText = () => {
                 <div className="space-y-3">
                   {formData?.communication?.keyPoints.map((point, index) => (
                     <div key={index} className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center font-medium text-purple-700">
+                      <div className="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center font-medium text-teal-700">
                         {index + 1}
                       </div>
                       <input
@@ -356,7 +353,7 @@ const EditText = () => {
                             index,
                           )
                         }
-                        className="flex-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                        className="flex-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                         placeholder={`Point clé ${index + 1}`}
                       />
                     </div>
@@ -365,7 +362,7 @@ const EditText = () => {
               </div>
 
               <button
-                className="w-full mt-4 bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors flex items-center justify-center gap-2"
+                className="w-full mt-4 bg-teal-600 text-white py-3 rounded-lg font-medium hover:bg-teal-700 transition-colors flex items-center justify-center gap-2"
                 onClick={() => handleChange("communication")}
               >
                 <Save className="w-4 h-4" />

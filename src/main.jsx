@@ -52,7 +52,7 @@ createRoot(document.getElementById("root")).render(
 //   const folderMap = {
 //     landing: "page_accueil",
 //     promotion: "promotion_immobiliere",
-//     univ: "communication",
+//     univ: "construction",
 //   };
 
 //   try {
