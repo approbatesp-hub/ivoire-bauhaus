@@ -6,7 +6,7 @@ import LogoMairie from "../../assets/partenaires/mairie.png";
 import LogoEcole from "../../assets/partenaires/kadi.jpeg";
 import LogoBiotek from "../../assets/partenaires/biotech.png";
 import logoSE from "../../assets/partenaires/se.jpeg";
-
+import logoCFAO from "../../assets/partenaires/cfao.jpeg";
 const Confiance = () => {
   const clients = [
     {
@@ -32,6 +32,10 @@ const Confiance = () => {
     {
       name: "Soft Event",
       logo: logoSE,
+    },
+    {
+      name: "CFAO",
+      logo: logoCFAO,
     },
   ];
 
