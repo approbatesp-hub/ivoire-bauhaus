@@ -1,18 +1,17 @@
 import { MapPin, Navigation, Maximize2 } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
+
+const ProjectMap = lazy(() => import("./ProjectMap"));
 
 const Localisation = ({
-  coordinates = "5.1756349948,-3.5358249250",
-  mapEmbedSrc = "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3973.551232711869!2d-3.5358249250175624!3d5.175634994801823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sci!4v1767877024186!5m2!1sfr!2sci",
-  mapTitle = "Carte d'emplacement d'Ivoire Gardens à Assinie",
-  subtitle = "Cité située à seulement 45 minutes d'Abidjan.",
+  coordinates,
+  mapEmbedSrc,
+  mapTitle,
+  markerLabel,
+  subtitle,
 }) => {
   const [mapLoaded, setMapLoaded] = useState(false);
-
-  const handleDirections = () => {
-    const url = `https://www.google.com/maps/dir/?api=1&destination=${coordinates}`;
-    window.open(url, "_blank");
-  };
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(coordinates)}`;
 
   return (
     <>
@@ -46,13 +45,15 @@ const Localisation = ({
                 </div>
               </div>
 
-              <button
-                onClick={handleDirections}
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-4 py-2.5 bg-linear-to-r from-teal-500 to-emerald-600 text-white rounded-xl font-medium flex items-center gap-2 hover:opacity-90 transition-all shadow-md"
               >
-                <Navigation className="w-4 h-4" />
+                <Navigation className="w-4 h-4" aria-hidden="true" />
                 Itinéraire
-              </button>
+              </a>
             </div>
 
             <p className="text-slate-300 text-sm mt-4 lg:max-w-2xl">
@@ -62,23 +63,33 @@ const Localisation = ({
 
           {/* Map */}
           <div className="relative p-3 bg-slate-100/50 overflow-hidden">
-            {!mapLoaded && (
+            {mapEmbedSrc && !mapLoaded && (
               <div className="absolute inset-0 flex items-center justify-center bg-slate-50/80 z-10">
                 <div className="w-12 h-12 border-4 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
               </div>
             )}
 
             <div className="relative h-[200px] md:h-[350px] w-full rounded-2xl overflow-hidden">
-              <iframe
-                src={mapEmbedSrc}
-                className="w-full h-full"
-                style={{ border: 0 }}
-                loading="lazy"
-                allowFullScreen
-                title={mapTitle}
-                referrerPolicy="no-referrer-when-downgrade"
-                onLoad={() => setMapLoaded(true)}
-              />
+              {mapEmbedSrc ? (
+                <iframe
+                  src={mapEmbedSrc}
+                  className="w-full h-full"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  allowFullScreen
+                  title={mapTitle}
+                  referrerPolicy="no-referrer-when-downgrade"
+                  onLoad={() => setMapLoaded(true)}
+                />
+              ) : (
+                <Suspense fallback={<div className="h-full bg-slate-100" />}>
+                  <ProjectMap
+                    coordinates={coordinates}
+                    markerLabel={markerLabel}
+                    title={mapTitle}
+                  />
+                </Suspense>
+              )}
             </div>
           </div>
         </div>

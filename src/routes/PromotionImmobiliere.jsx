@@ -457,7 +457,12 @@ const IvoireGardensSection = ({ images, openContact }) => {
               {/* Expanded Photo Gallery */}
               <Gallerie handleImageClick={handleImageClick} images={images} />
               {/* Location Map Section */}
-              <Localisation />
+              <Localisation
+                coordinates="5.1756349948,-3.5358249250"
+                mapTitle="Carte d'emplacement d'Ivoire Gardens à Assinie"
+                markerLabel="Ivoire Gardens"
+                subtitle="Cité située à seulement 45 minutes d'Abidjan."
+              />
             </div>
           </div>
         </div>
